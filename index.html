@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f5fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jugendsprech">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Jugendsprech – Jugendsprache übersetzen</title>
+<style>
+/* ===== Grundfarben und Schrift ===== */
+:root{--v:#5b2ee6;--v2:#7a4dff;--vl:#efeafe;--lime:#c6f432;--ink:#14121f;--ink2:#3a3750;--mut:#76738a;--bg:#f6f5fa;--line:#e9e6f2;
+--ok:#e8f7d0;--okt:#3f6212;--wa:#fff5f5;--wat:#b42318;--de:#fef3c7;--det:#92400e;--ch:#fdecec;--cht:#b42318;
+--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;font-size:16px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+textarea,input{font:inherit;color:var(--ink)}
+svg{flex:0 0 auto}
+
+/* ===== Aufbau ===== */
+.app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(110px + var(--safe-b))}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px}
+.hd h1{font-size:31px;letter-spacing:-.025em;margin:0;font-weight:800;line-height:1.1}
+.hd .s{font-size:13px;color:var(--mut);margin-top:3px}
+.logo{width:40px;height:40px;border-radius:12px;flex:0 0 40px;box-shadow:0 4px 10px rgba(91,46,230,.3)}
+.back{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--line) inset}
+
+.seg{display:flex;background:#eae7f3;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;text-align:center;padding:10px 6px;border-radius:11px;font-weight:650;font-size:14.5px;color:var(--ink2);min-height:42px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,18,31,.12)}
+.seg.small button{font-size:13.5px;padding:7px 4px;min-height:36px}
+
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(20,18,31,.05),0 6px 20px -8px rgba(20,18,31,.08);margin-top:12px}
+.lab{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+textarea.in{width:100%;border:0;outline:0;resize:none;font-size:19px;line-height:1.42;margin-top:6px;min-height:92px;background:transparent;letter-spacing:-.01em}
+textarea.in::placeholder{color:#b3b0c2}
+.txt{font-size:19px;line-height:1.42;margin-top:6px;letter-spacing:-.01em;white-space:pre-wrap;word-wrap:break-word}
+.acts{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.ib{min-width:44px;height:44px;border-radius:12px;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2);padding:0 10px;font-weight:650;font-size:14px}
+.cta{width:100%;height:56px;border-radius:16px;background:var(--v);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;box-shadow:0 8px 18px -6px rgba(91,46,230,.55)}
+.cta.lime{background:var(--lime);color:var(--ink);box-shadow:0 8px 18px -6px rgba(132,170,0,.45)}
+.cta.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--line) inset}
+.cta:active,.ib:active,.chip:active,.opt:active,.li:active{transform:scale(.98)}
+.res{background:linear-gradient(160deg,#5b2ee6,#7a4dff);color:#fff}
+.res .lab{color:rgba(255,255,255,.75)}
+.res .ib{background:rgba(255,255,255,.16);color:#fff}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fff;border-radius:12px;padding:9px 13px;font-size:14.5px;font-weight:600;box-shadow:0 0 0 1.5px var(--line) inset;min-height:40px}
+.chip.big{font-size:25px;padding:6px 12px;line-height:1.2}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.list{padding:2px 16px}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.li:last-child{border-bottom:0}
+.em{width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:22px;flex:0 0 42px;font-weight:800;color:var(--v)}
+.li .w{font-weight:700;font-size:15.5px}
+.li .d{font-size:14px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.li .d2{font-size:13px;color:var(--mut);margin-top:2px}
+.li .chev{margin-left:auto;color:#b9b6c8}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:2px;letter-spacing:.01em;white-space:nowrap}
+.t-ok{background:var(--ok);color:var(--okt)}.t-v{background:var(--vl);color:var(--v)}.t-ch{background:var(--ch);color:var(--cht)}.t-de{background:var(--de);color:var(--det)}.t-g{background:#efeef4;color:var(--ink2)}
+.srch{display:flex;align-items:center;gap:8px;background:#eae7f3;border-radius:14px;padding:0 14px;color:var(--mut)}
+.srch input{flex:1;border:0;outline:0;background:transparent;font-size:16.5px;padding:12px 0}
+.opt{border-radius:18px;padding:14px 16px;background:#fff;margin-top:10px;box-shadow:0 1px 2px rgba(20,18,31,.05),0 6px 20px -8px rgba(20,18,31,.08);display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+.opt .e{font-size:30px;min-width:78px;white-space:nowrap}
+.opt .w{font-weight:700;font-size:15px}.opt .d{font-size:14px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.opt.best{box-shadow:0 0 0 2px #a3e635 inset,0 6px 20px -8px rgba(20,18,31,.08)}
+.opt.warn{background:var(--wa);box-shadow:0 0 0 1.5px #fbd5d5 inset}
+.opt.sel{box-shadow:0 0 0 2.5px var(--v) inset}
+.kv{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv .k{width:26px;color:var(--v);flex:0 0 26px;padding-top:1px}
+.kv .t{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.kv .v{font-size:15.5px;line-height:1.45;margin-top:2px}
+.yr{display:flex;gap:14px;align-items:stretch}
+.yr .y{width:48px;font-weight:800;font-size:15px;color:var(--ink2);padding-top:22px;text-align:right}
+.yr .l{width:2px;background:var(--line);position:relative}
+.yr .l i{position:absolute;top:26px;left:-5px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px var(--v)}
+.yr .c{flex:1;padding:6px 0}
+.yr .c .card{margin-top:0}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:15px;line-height:1.5}
+.hint{font-size:13.5px;color:var(--mut);line-height:1.5;margin:10px 4px 0}
+.toast{position:fixed;left:50%;bottom:calc(110px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hl{background:var(--lime);color:var(--ink);border-radius:5px;padding:0 3px}
+.res .hl{background:none;color:var(--lime);font-weight:700;padding:0;border-bottom:2px solid rgba(198,244,50,.5);border-radius:0}
+
+/* ===== Untere Leiste (Handy) ===== */
+.tab{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + var(--safe-b));z-index:20}
+.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#9a97ab;flex:1;padding:4px 0}
+.tab button.on{color:var(--v)}
+.side{display:none}
+
+/* ===== PC: Seitenleiste ===== */
+@media (min-width:900px){
+ .tab{display:none}
+ .side{display:block;position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);padding:24px 14px}
+ .side .brand{display:flex;gap:10px;align-items:center;padding:0 8px 24px;font-weight:800;font-size:18px}
+ .side button{width:100%;padding:12px;border-radius:12px;font-weight:600;margin-bottom:4px;font-size:15px;display:flex;gap:10px;align-items:center;color:var(--ink2)}
+ .side button.on{background:var(--vl);color:var(--v)}
+ .side .foot{position:absolute;bottom:22px;left:22px;font-size:12.5px;color:var(--mut);line-height:1.5}
+ .app{margin-left:250px;max-width:1040px;padding:28px 36px 60px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+ .two>.card{margin-top:12px}
+ .grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+ .toast{bottom:30px}
+}
+</style>
+</head>
+<body>
+<nav class="side" id="side"></nav>
+<main class="app" id="app"></main>
+<nav class="tab" id="tab"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   Jugendsprech – Jugendsprache ⇄ Standarddeutsch / Schweizerdeutsch
+   Version 1 (ohne KI). Daten: wortliste.json
+   Gespeichert wird nur im Browser (localStorage): Einstellungen, Favoriten.
+   ========================================================= */
+const VERSION = '1.0';
+
+/* ---------- Symbole (Linien-Icons) ---------- */
+const P = {
+ swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/>',
+ book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+ more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ paste:'<rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ speak:'<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ share:'<path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+ quote:'<path d="M7 7h4v4c0 3-2 5-4 6M14 7h4v4c0 3-2 5-4 6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ home:'<path d="M3 11 12 3l9 8M5 10v10h14V10"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'
+};
+const ic = (n,s=22,w=1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const LOGO = `<img class="logo" src="icon-192.png" alt="">`;
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const low = s => String(s).toLocaleLowerCase('de-CH');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),1800);}
+async function kopieren(t){try{await navigator.clipboard.writeText(t);toast('Kopiert');}catch(e){toast('Kopieren nicht möglich');}}
+async function teilen(t){
+  if(navigator.share){try{await navigator.share({text:t});return;}catch(e){return;}}
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+function vorlesen(t){
+  if(!('speechSynthesis' in window)){toast('Vorlesen geht hier nicht');return;}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);
+  u.lang = E.ausgabe==='ch' ? 'de-CH' : 'de-DE';speechSynthesis.speak(u);
+}
+// Nur Emojis im Text? (Leerzeichen erlaubt)
+const NUR_EMOJI = /^[\s\p{Extended_Pictographic}\u200d\ufe0f\u{1F3FB}-\u{1F3FF}]+$/u;
+const istEmoji = s => /\p{Extended_Pictographic}/u.test(s);
+
+/* ---------- Einstellungen (im Browser gespeichert) ---------- */
+const E = Object.assign({richtung:'js', ausgabe:'de', favs:[], emojiModus:'verzieren', an:'jung'}, JSON.parse(localStorage.getItem('js_einst')||'{}'));
+const speichern = () => localStorage.setItem('js_einst', JSON.stringify(E));
+
+/* ---------- Daten laden ---------- */
+let D = {eintraege:[], jahre:[], stand:''};
+let MUSTER = [];   // Jugend-Formen, längste zuerst (für Jugend → Standard)
+let STDMUSTER = []; // Standard-Stichwörter (für Standard → Jugend)
+
+function jahrVon(e){ const m=String(e.seit||'').match(/\d{4}/); return m?+m[0]:1990; }
+function grenzRegex(form){
+  const f = form.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[’']/g,"['’]");
+  return istEmoji(form) ? new RegExp(f,'gu') : new RegExp('(?<![\\p{L}\\p{N}])'+f+'(?![\\p{L}\\p{N}])','giu');
+}
+function vorbereiten(){
+  D.eintraege.forEach((e,i)=>{ e.id=i; });
+  MUSTER=[];
+  D.eintraege.forEach(e=>{
+    [e.j, ...(e.a||[])].forEach(f=>{ if(f) MUSTER.push({f, e, re:grenzRegex(f)}); });
+  });
+  MUSTER.sort((a,b)=>b.f.length-a.f.length);
+  STDMUSTER=[];
+  D.eintraege.forEach(e=>{
+    if(e.t==='e') return;
+    if(/Achtung|abwertend|Beleidigung/i.test(e.b)) return; // nichts Verletzendes vorschlagen
+    (e.k||[]).forEach(k=>STDMUSTER.push({f:k, e, re:grenzRegex(k)}));
+  });
+  STDMUSTER.sort((a,b)=>b.f.length-a.f.length);
+}
+
+/* ---------- Übersetzen: Jugend → Standard / Schweizerdeutsch ---------- */
+function findeTreffer(text, muster){
+  // Sucht Treffer, längste zuerst, ohne Überlappung
+  const belegt = new Array(text.length).fill(false), treffer=[];
+  for(const m of muster){
+    m.re.lastIndex=0; let r;
+    while((r=m.re.exec(text))){
+      const a=r.index, b=a+r[0].length;
+      if(b===a){m.re.lastIndex++;continue;}
+      let frei=true; for(let i=a;i<b;i++) if(belegt[i]){frei=false;break;}
+      if(!frei) continue;
+      for(let i=a;i<b;i++) belegt[i]=true;
+      treffer.push({a,b,orig:r[0],m});
+    }
+  }
+  return treffer.sort((x,y)=>x.a-y.a);
+}
+function grossAnfang(s){return s.charAt(0).toLocaleUpperCase('de-CH')+s.slice(1);}
+
+function jugendZuStandard(text){
+  const ch = E.ausgabe==='ch';
+  if(NUR_EMOJI.test(text)){
+    const tr = findeTreffer(text, MUSTER);
+    const teile = tr.map(t=>ch?t.m.e.ch:t.m.e.s);
+    return {nurEmoji:true, aus: teile.length ? '«'+grossAnfang(teile.join(', '))+'»' : '', treffer:tr};
+  }
+  const tr = findeTreffer(text, MUSTER);
+  let aus='', pos=0, html='';
+  for(const t of tr){
+    const vor=text.slice(pos,t.a); aus+=vor; html+=esc(vor);
+    let ers = ch ? t.m.e.ch : t.m.e.s;
+    if(t.m.e.t==='e') ers='('+ers+')';
+    const satzAnfang = /(^|[.!?]\s*)$/.test(aus.trimEnd()+' ') && /^\s*$|[.!?]\s*$/.test(aus);
+    if(satzAnfang && !istEmoji(t.orig)) ers=grossAnfang(ers);
+    aus+=ers; html+='<span class="hl">'+esc(ers)+'</span>'; pos=t.b;
+  }
+  aus+=text.slice(pos); html+=esc(text.slice(pos));
+  return {aus:aus.replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').trim(), html, treffer:tr};
+}
+
+/* ---------- Übersetzen: Standard → Jugend ---------- */
+function standardZuJugend(text){
+  const ch = E.ausgabe==='ch';
+  // Pro Stichwort den besten Jugend-Begriff wählen: aktuell, bei Schweizerdeutsch Schweizer Wörter zuerst
+  const best = new Map();
+  for(const m of STDMUSTER){
+    const e=m.e; let p = jahrVon(e);
+    if(e.r==='CH') p += ch ? 40 : -60;
+    if(e.r==='DE' && ch) p -= 20;
+    if(String(e.seit)==='alt') p -= 30;
+    if(e.jw) p += 5*e.jw.length;
+    const alt = best.get(m.f);
+    if(!alt || p>alt.p) best.set(m.f,{...m,p});
+  }
+  const muster=[...best.values()].sort((a,b)=>b.f.length-a.f.length);
+  const tr = findeTreffer(text, muster);
+  let aus='',pos=0,html='';
+  for(const t of tr){
+    const vor=text.slice(pos,t.a); aus+=vor; html+=esc(vor);
+    let ers=t.m.e.j; if(/^\p{Lu}/u.test(t.orig) && t.a===0) ers=grossAnfang(ers);
+    aus+=ers; html+='<span class="hl">'+esc(ers)+'</span>'; pos=t.b;
+  }
+  aus+=text.slice(pos); html+=esc(text.slice(pos));
+  // passende Emojis dazu
+  const em = emojiVorschlaege(text).jung.slice(0,4);
+  return {aus, html, treffer:tr, emojis:em};
+}
+
+/* ---------- Emoji-Vorschläge ---------- */
+const KLASSISCH = new Set(['😊','🎉','😂','🤣','👍','❤️','😎','😮','🥳','🛌']);
+function emojiVorschlaege(text){
+  const t=low(text), jung=[], klass=[], gesehen=new Set();
+  D.eintraege.filter(e=>e.t==='e').forEach(e=>{
+    for(const k of (e.k||[])){
+      // Wortanfang reicht (z. B. «schlaf» findet «schlafe»), eingefügt wird nach dem ganzen Wort
+      const m=new RegExp('(?<![\\p{L}])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\p{L}]*','iu').exec(t);
+      if(m && !gesehen.has(e.j)){
+        gesehen.add(e.j);
+        const nachWort = m.index + m[0].length;
+        (KLASSISCH.has(e.j)?klass:jung).push({em:e.j, pos:nachWort, e});
+        break;
+      }
+    }
+  });
+  if(!jung.length) ['🔥','🙌','💯'].forEach(x=>jung.push({em:x,pos:text.length}));
+  if(!klass.length) ['😊','👍','🎉'].forEach(x=>klass.push({em:x,pos:text.length}));
+  return {jung, klass};
+}
+
+/* ---------- Antwort nur mit Emoji ---------- */
+const STIMMUNG = {
+ einverstanden:{n:'👍 Einverstanden', w:/\b(top|passt|ok|okay|einverstanden|ja|klar|gut|gerne|abgemacht|mach ich|geht)\b/i,
+   jung:[['🔥🙌','Beste Wahl','«Mega, bin dabei!» Herzlich und begeistert'],['💯','Voll einverstanden','«100 %, passt genau»'],['🫡','Wird gemacht','Locker und etwas witzig'],['👌','Passt','Ruhig und neutral']],
+   alt:[['👍','Einverstanden','Klar und kurz'],['👌','Passt','In Ordnung'],['😊👍','Gerne','Freundlich zugestimmt']],
+   warnJung:['👍','Allein wirkt der Daumen bei Jugendlichen oft kühl oder genervt'], warnAlt:['🫡','Ältere verstehen den Salut evtl. nicht']},
+ lustig:{n:'😂 Lustig', w:/\b(haha|lustig|lach|witzig|lol)\w*/i,
+   jung:[['💀','Ich lach mich tot','Das typische «so lustig»'],['😭','So lustig','Übertrieben vor Lachen'],['💀😭','Ich kann nicht mehr','Extrem lustig']],
+   alt:[['😂','Lustig','Lachtränen'],['🤣','Sehr lustig','Vor Lachen am Boden'],['😄','Freut mich','Fröhlich gelacht']],
+   warnJung:['😂','Wirkt bei Jugendlichen eher altmodisch («Eltern-Emoji»)'], warnAlt:['💀','Ältere verstehen den Totenkopf oft als Tod oder Gefahr']},
+ lieb:{n:'❤️ Lieb', w:/\b(lieb|gern|herz|vermiss|kuss|schatz)\w*/i,
+   jung:[['🫶','Hab dich gern','Herz mit den Händen'],['🥹','Gerührt','«Zu süss»'],['❤️','Liebe','Klassisch, passt immer']],
+   alt:[['❤️','Liebe','Klassisch'],['😘','Küsschen','Herzlich'],['🤗','Umarmung','Warm und lieb']]},
+ danke:{n:'🙏 Danke', w:/\b(danke|merci|dank)\w*/i,
+   jung:[['🙏','Danke','Kurz und üblich'],['🫶','Danke dir','Mit Herz'],['🙏🫶','Mega danke','Besonders herzlich']],
+   alt:[['🙏','Danke','Bitte/Danke'],['😊','Danke','Freundlich'],['🌸','Danke','Blume als Dank']]},
+ wow:{n:'😮 Wow', w:/\b(wow|krass|unglaublich|wahnsinn|staun)\w*/i,
+   jung:[['👀','Neugierig','«Erzähl mehr!»'],['🤯','Umgehauen','Unglaublich'],['🔥','Krass gut','Beeindruckt']],
+   alt:[['😮','Wow','Überrascht'],['👏','Bravo','Applaus'],['🤩','Begeistert','Sterne in den Augen']]},
+ muede:{n:'😴 Müde', w:/\b(müde|schlaf|kaputt|erschöpft|gähn)\w*/i,
+   jung:[['🫠','Ich schmelze','Komplett erledigt'],['😴','Müde','Will schlafen'],['🥱','Langweilig/müde','Gähnen']],
+   alt:[['😴','Müde','Schlafen'],['🥱','Gähnen','Müde']]},
+ stolz:{n:'🫶 Stolz auf dich', w:/\b(stolz|bravo|gratulier|super gemacht|toll gemacht|geschafft)\w*/i,
+   jung:[['🫶','Stolz auf dich','Herzlich'],['💪🔥','Stark gemacht','Kraft und Feuer'],['👑','Du bist die Beste','Königlich']],
+   alt:[['👏','Bravo','Applaus'],['💪','Stark','Kraft'],['🎉','Gratuliere','Feiern']]}
+};
+function stimmungAusText(t){ for(const [k,s] of Object.entries(STIMMUNG)) if(s.w.test(t)) return k; return null; }
+
+/* ---------- Navigation ---------- */
+const TABS=[['uebersetzen','swap','Übersetzen'],['emojis','smile','Emojis'],['woerterbuch','book','Wörterbuch'],['mehr','more','Mehr']];
+function nav(){
+  const akt = (location.hash.slice(1).split('/')[0]) || 'uebersetzen';
+  const map = {wort:'woerterbuch', jahre:'woerterbuch'};
+  const a = map[akt]||akt;
+  $('#tab').innerHTML = TABS.map(([id,i,n])=>`<button class="${id===a?'on':''}" onclick="geh('${id}')">${ic(i,24)}${n}</button>`).join('');
+  $('#side').innerHTML = `<div class="brand">${LOGO}Jugendsprech</div>` +
+    TABS.map(([id,i,n])=>`<button class="${id===a?'on':''}" onclick="geh('${id}')">${ic(i,19)}${n}</button>`).join('') +
+    `<button class="${akt==='jahre'?'on':''}" onclick="geh('jahre')">${ic('trophy',19)}Jugendwörter</button>` +
+    `<div class="foot">Wortliste: ${D.eintraege.length} Einträge<br>Stand ${esc(D.stand)}<br>Version ${VERSION}</div>`;
+}
+function geh(h){ if(location.hash==='#'+h) render(); else location.hash=h; }
+window.addEventListener('hashchange', render);
+
+function render(){
+  const [seite, arg] = location.hash.slice(1).split('/');
+  nav();
+  const f = {uebersetzen:seiteUebersetzen, emojis:seiteEmojis, woerterbuch:seiteWoerterbuch, wort:()=>seiteWort(+arg), jahre:seiteJahre, mehr:seiteMehr}[seite||'uebersetzen'] || seiteUebersetzen;
+  f(); window.scrollTo(0,0);
+}
+
+/* ---------- Kopf ---------- */
+const kopf = (t, s, zurueck) => `<div class="hd"><div><h1>${t}</h1>${s?`<div class="s">${s}</div>`:''}</div>${zurueck?`<button class="back" onclick="history.back()" aria-label="Zurück">${ic('back',20)}</button>`:LOGO}</div>`;
+const ausgabeSeg = () => `<div class="seg small" style="margin-top:8px"><button class="${E.ausgabe==='de'?'on':''}" onclick="setAusgabe('de')">Hochdeutsch</button><button class="${E.ausgabe==='ch'?'on':''}" onclick="setAusgabe('ch')">🇨🇭 Schweizerdeutsch</button></div>`;
+function setAusgabe(a){E.ausgabe=a;speichern();const t=$('#ein')?.value;render();if(t&&$('#ein')){$('#ein').value=t;if(LETZTE)uebersetzen();}}
+
+/* ========== Seite: Übersetzen ========== */
+let LETZTE=false;
+function seiteUebersetzen(){
+  const rJ = E.richtung==='js';
+  const ziel = E.ausgabe==='ch' ? 'Schweizerdeutsch' : 'Hochdeutsch';
+  $('#app').innerHTML = kopf('Übersetzen', `Wortliste: ${D.eintraege.length} Einträge · Stand ${esc(D.stand)}`) + `
+  <div class="seg"><button class="${rJ?'on':''}" onclick="setRichtung('js')">Jugend → ${E.ausgabe==='ch'?'Mundart':'Standard'}</button><button class="${!rJ?'on':''}" onclick="setRichtung('sj')">${E.ausgabe==='ch'?'Mundart':'Standard'} → Jugend</button></div>
+  ${ausgabeSeg()}
+  <div class="two">
+   <div class="card"><div class="lab">Dein Text</div>
+    <textarea id="ein" class="in" rows="3" placeholder="${rJ?'z. B. «Digga, das war peak 💀» oder nur 💀😭🙏':'z. B. «Das Konzert war super, ich habe so gelacht»'}"></textarea>
+    <div class="acts">
+     <button class="ib" onclick="einfuegen()" aria-label="Einfügen">${ic('paste',20)}</button>
+     ${('webkitSpeechRecognition' in window||'SpeechRecognition' in window)?`<button class="ib" onclick="diktieren()" aria-label="Sprechen">${ic('mic',20)}</button>`:''}
+     <button class="ib" style="margin-left:auto" onclick="$('#ein').value='';$('#erg').innerHTML='';LETZTE=false" aria-label="Löschen">${ic('x',20)}</button>
+    </div>
+    <button class="cta lime" onclick="uebersetzen()">Übersetzen</button>
+   </div>
+   <div id="erg"></div>
+  </div>
+  <div id="oft"><div class="sect"><span class="lab">Oft gesucht</span></div>
+  <div class="chips">${(rJ?['💀','😭','🗿','peak','würd mi','Ragebait','nöd so deep','Let him cook','Aura','no cap']:['super','peinlich','keine Ahnung','ehrlich','Kumpel','verdächtig','beruhige dich','ich auch'])
+    .map(x=>`<button class="chip" onclick="schnell('${x.replace(/'/g,"\\'")}')">${esc(x)}</button>`).join('')}</div></div>`;
+  $('#ein').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey))uebersetzen();});
+}
+function setRichtung(r){E.richtung=r;speichern();LETZTE=false;render();}
+function schnell(x){const t=$('#ein');t.value=(t.value?t.value.trimEnd()+' ':'')+x;uebersetzen();}
+async function einfuegen(){try{const t=await navigator.clipboard.readText();$('#ein').value=t;uebersetzen();}catch(e){toast('Einfügen: lange auf das Feld tippen');}}
+function diktieren(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition; const r=new R();
+  r.lang = E.ausgabe==='ch'?'de-CH':'de-DE'; r.onresult=ev=>{$('#ein').value=ev.results[0][0].transcript;uebersetzen();};
+  r.onerror=()=>toast('Sprechen hat nicht geklappt'); r.start(); toast('Sprich jetzt …');
+}
+
+function erklListe(treffer){
+  const ids=[...new Set(treffer.map(t=>t.m.e.id))];
+  if(!ids.length) return '';
+  return `<div class="sect"><span class="lab">${ids.length} ${ids.length===1?'Begriff':'Begriffe'} erklärt</span></div>
+  <div class="card list">${ids.map(i=>zeile(D.eintraege[i])).join('')}</div>`;
+}
+function uebersetzen(){
+  const text=$('#ein').value.trim(); const erg=$('#erg');
+  if(!text){erg.innerHTML='';return;}
+  LETZTE=true;
+  const ch=E.ausgabe==='ch';
+  if(E.richtung==='js'){
+    const r=jugendZuStandard(text);
+    if(r.nurEmoji){
+      erg.innerHTML = r.treffer.length ? `<div class="card res"><div class="lab">Bedeutung zusammen</div><div class="txt">${esc(r.aus)}</div>
+        <div class="acts"><button class="ib" onclick="kopieren(${esc(JSON.stringify(r.aus))})">${ic('copy',20)}</button><button class="ib" onclick="vorlesen(${esc(JSON.stringify(r.aus))})">${ic('speak',20)}</button></div></div>
+        <div class="sect"><span class="lab">Jugend meint · Erwachsene denken</span></div>
+        <div class="card list">${[...new Set(r.treffer.map(t=>t.m.e.id))].map(i=>{const e=D.eintraege[i];return `<button class="li" onclick="geh('wort/${e.id}')"><div class="em">${esc(e.j)}</div><div><div class="d"><b>${esc(ch?e.ch:e.s)}</b></div>${e.erw?`<div class="d2">Erwachsene denken oft: ${esc(e.erw)}</div>`:''}</div><span class="chev">${ic('chev',18)}</span></button>`}).join('')}</div>`
+        : leer('Diese Emojis kenne ich noch nicht.');
+    } else {
+      const lab = ch?'Auf Schweizerdeutsch':'Auf Hochdeutsch';
+      erg.innerHTML = r.treffer.length ? `<div class="card res"><div class="lab">${lab}</div><div class="txt">${r.html}</div>
+        <div class="acts"><button class="ib" onclick="kopieren(${esc(JSON.stringify(r.aus))})">${ic('copy',20)}</button><button class="ib" onclick="vorlesen(${esc(JSON.stringify(r.aus))})">${ic('speak',20)}</button><button class="ib" onclick="teilen(${esc(JSON.stringify(r.aus))})">${ic('share',20)}</button></div></div>
+        ${erklListe(r.treffer)}<p class="hint">Markiert = ersetzt. Ganze Sätze natürlich umschreiben kann erst die KI (Version 3).</p>`
+        : leer('In diesem Text habe ich keine Jugendwörter gefunden.');
+    }
+  } else {
+    const r=standardZuJugend(text);
+    const emo = r.emojis.map(x=>x.em).join('');
+    const mitEmo = r.aus + (emo?' '+emo:'');
+    erg.innerHTML = r.treffer.length||emo ? `<div class="card res"><div class="lab">${ch?'Jugendsprache (Schweiz)':'Jugendsprache'}</div><div class="txt">${r.html}${emo?' '+emo:''}</div>
+      <div class="acts"><button class="ib" onclick="kopieren(${esc(JSON.stringify(mitEmo))})">${ic('copy',20)}</button><button class="ib" onclick="vorlesen(${esc(JSON.stringify(r.aus))})">${ic('speak',20)}</button><button class="ib" onclick="teilen(${esc(JSON.stringify(mitEmo))})">${ic('share',20)}</button></div></div>
+      ${erklListe(r.treffer)}<p class="hint">Andere Wörter findest du im Wörterbuch unter «Standard → Jugend».</p>`
+      : leer('Dafür kenne ich noch kein Jugendwort. Versuch es mit einzelnen Wörtern wie «super» oder «peinlich».');
+  }
+  $('#oft').style.display='none';
+  if(innerWidth<900) setTimeout(()=>erg.scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+const leer = t => `<div class="card"><div class="empty">${t}</div></div>`;
+
+/* Eine Zeile in Listen */
+function badge(e){
+  let b=''; (e.jw||[]).slice(0,1).forEach(x=>{b+=`<span class="tag ${x.startsWith('CH')?'t-ch':'t-de'}">${esc(x.replace('Platz ',''))}</span>`});
+  if(!b && e.r==='CH') b=`<span class="tag t-ch">CH</span>`;
+  return b;
+}
+function zeile(e, std){
+  const typ = e.t==='s'?`<span class="tag t-v">Spruch</span>`:e.t==='e'?'':'';
+  const sym = e.t==='e'?esc(e.j):e.t==='s'?ic('quote',19):esc(e.j.charAt(0).toUpperCase());
+  const titel = std ? `${esc(std)} <span style="color:var(--mut);font-weight:500">→</span> ${esc(e.j)}` : esc(e.t==='e'?(E.ausgabe==='ch'?e.ch:e.s):e.j);
+  return `<button class="li" onclick="geh('wort/${e.id}')"><div class="em">${sym}</div><div style="flex:1;min-width:0"><span class="w">${titel}</span>${typ}${badge(e)}<div class="d">${esc(e.t==='e'?e.b:(E.ausgabe==='ch'?e.ch:e.s))}</div></div><span class="chev">${ic('chev',18)}</span></button>`;
+}
+
+/* ========== Seite: Emojis ========== */
+let EMO={auswahl:[], stim:null};
+function seiteEmojis(){
+  const v = E.emojiModus==='verzieren';
+  $('#app').innerHTML = kopf('Emojis', v?'Passende Emojis zu deinem Text':'Antwort nur mit Emoji') + `
+  <div class="seg"><button class="${v?'on':''}" onclick="E.emojiModus='verzieren';speichern();render()">Text verzieren</button><button class="${!v?'on':''}" onclick="E.emojiModus='antworten';speichern();render()">Nur Emoji antworten</button></div>
+  <div id="emo"></div>`;
+  v ? emojiVerzieren() : emojiAntworten();
+}
+function emojiVerzieren(){
+  $('#emo').innerHTML = `<div class="two"><div class="card"><div class="lab">Dein Text</div>
+    <textarea id="etext" class="in" rows="3" placeholder="z. B. «Endlich Wochenende, ich schlafe aus und gehe ins Training»"></textarea>
+    <button class="cta lime" onclick="verzierenRechnen()">Emojis vorschlagen</button></div><div id="everg"></div></div>`;
+}
+function verzierenRechnen(){
+  const t=$('#etext').value.trim(); if(!t){$('#everg').innerHTML='';return;}
+  const v=emojiVorschlaege(t); EMO.v=v; EMO.auswahl=[]; EMO.text=t;
+  const knopf=(x,i,g)=>`<button class="chip big" id="em-${g}-${i}" onclick="emojiWahl('${g}',${i})" title="${esc(x.e?x.e.b:'')}">${x.em}</button>`;
+  $('#everg').innerHTML = `<div class="sect"><span class="lab">Wie Jugendliche schreiben</span></div><div class="chips">${v.jung.map((x,i)=>knopf(x,i,'jung')).join('')}</div>
+  <div class="sect"><span class="lab">Klassisch</span></div><div class="chips">${v.klass.map((x,i)=>knopf(x,i,'klass')).join('')}</div>
+  <div class="card res" id="efertig"></div><p class="hint">Tippe Emojis an, sie kommen hinter das passende Wort. Nochmals tippen entfernt sie.</p>`;
+  // Vorschlag: die ersten zwei jugendlichen Emojis schon auswählen
+  v.jung.slice(0,2).forEach((x,i)=>EMO.auswahl.push(x));
+  fertigText();
+}
+function emojiWahl(g,i){
+  const x=EMO.v[g][i]; const k=EMO.auswahl.indexOf(x);
+  k>=0 ? EMO.auswahl.splice(k,1) : EMO.auswahl.push(x); fertigText();
+}
+function fertigText(){
+  const t=EMO.text; const ins=[...EMO.auswahl].sort((a,b)=>b.pos-a.pos);
+  let out=t; ins.forEach(x=>{const p=Math.min(x.pos,out.length);out=out.slice(0,p)+' '+x.em+out.slice(p);});
+  out=out.replace(/\s+([,.!?])/g,'$1');
+  ['jung','klass'].forEach(g=>EMO.v[g].forEach((x,i)=>{const b=$(`#em-${g}-${i}`); if(b) b.classList.toggle('on',EMO.auswahl.includes(x));}));
+  $('#efertig').innerHTML = `<div class="lab">Fertiger Text</div><div class="txt">${esc(out)}</div>
+  <div class="acts"><button class="ib" onclick="kopieren(${esc(JSON.stringify(out))})">${ic('copy',20)}</button><button class="ib" onclick="teilen(${esc(JSON.stringify(out))})">${ic('share',20)}</button></div>`;
+}
+
+function emojiAntworten(){
+  $('#emo').innerHTML = `<div class="two"><div>
+   <div class="card"><div class="lab">Ich will sagen …</div><textarea id="atext" class="in" rows="2" placeholder="z. B. «Top, passt für mich»"></textarea></div>
+   <div class="sect"><span class="lab">Schnellwahl</span></div>
+   <div class="chips">${Object.entries(STIMMUNG).map(([k,s])=>`<button class="chip ${EMO.stim===k?'on':''}" onclick="EMO.stim='${k}';emojiAntworten()">${s.n}</button>`).join('')}</div>
+   <div class="sect"><span class="lab">Antwort geht an</span></div>
+   <div class="seg" style="margin-top:10px"><button class="${E.an==='jung'?'on':''}" onclick="E.an='jung';speichern();antwortRechnen(true)">Jugendliche</button><button class="${E.an==='alt'?'on':''}" onclick="E.an='alt';speichern();antwortRechnen(true)">Erwachsene</button></div>
+   <button class="cta lime" onclick="antwortRechnen()">Emojis finden</button></div>
+   <div id="aerg"></div></div>`;
+  if(EMO.atext) $('#atext').value=EMO.atext;
+  if(EMO.stim) antwortRechnen(true);
+}
+function antwortRechnen(still){
+  const t=$('#atext').value.trim(); EMO.atext=t;
+  document.querySelectorAll('#emo .seg button').forEach((b,i)=>b.classList.toggle('on',(i===0)===(E.an==='jung')));
+  let k = stimmungAusText(t) || EMO.stim;
+  if(!k){ if(!still) $('#aerg').innerHTML=leer('Schreib, was du sagen willst, oder tippe auf eine Schnellwahl.'); return; }
+  const s=STIMMUNG[k], jung=E.an==='jung', liste=jung?s.jung:s.alt, warn=jung?s.warnJung:s.warnAlt;
+  $('#aerg').innerHTML = `<div class="sect"><span class="lab">Für ${jung?'Jugendliche':'Erwachsene'} · antippen = kopieren</span></div>` +
+    liste.map((o,i)=>`<button class="opt ${i===0?'best':''}" onclick="kopieren('${o[0]}')"><div class="e">${o[0]}</div><div><div class="w">${esc(o[1])} ${i===0?'<span class="tag t-ok">empfohlen</span>':''}</div><div class="d">${esc(o[2])}</div></div></button>`).join('') +
+    (warn?`<div class="opt warn"><div class="e">${warn[0]}</div><div><div class="w" style="color:var(--wat)">Vorsicht</div><div class="d">${esc(warn[1])}</div></div></div>`:'') +
+    `<div style="display:flex;gap:10px"><button class="cta ghost" onclick="kopieren('${liste[0][0]}')">${ic('copy',19)} Kopieren</button><button class="cta" onclick="teilen('${liste[0][0]}')">${ic('share',19)} Teilen</button></div>`;
+  if(!still && innerWidth<900) setTimeout(()=>$('#aerg').scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+
+/* ========== Seite: Wörterbuch ========== */
+let WB={q:'', filter:'alle', richtung:'js'};
+function seiteWoerterbuch(){
+  const n=t=>D.eintraege.filter(e=>e.t===t).length;
+  $('#app').innerHTML = kopf('Wörterbuch', `${n('w')} Wörter · ${n('s')} Sprüche · ${n('e')} Emojis`) + `
+  <label class="srch">${ic('search',19)}<input id="wq" type="search" placeholder="${WB.richtung==='js'?'Suchen, z. B. «peak»':'Suchen, z. B. «super»'}" value="${esc(WB.q)}" autocomplete="off"></label>
+  <div class="seg" style="margin-top:12px"><button class="${WB.richtung==='js'?'on':''}" onclick="WB.richtung='js';render()">Jugend → Standard</button><button class="${WB.richtung==='sj'?'on':''}" onclick="WB.richtung='sj';render()">Standard → Jugend</button></div>
+  <div class="chips">${[['alle','Alle'],['w','Wörter'],['s','Sprüche'],['e','Emojis'],['ch','🇨🇭 Schweiz'],['fav','⭐ Favoriten']].map(([k,t])=>`<button class="chip ${WB.filter===k?'on':''}" onclick="WB.filter='${k}';render()">${t}</button>`).join('')}
+   <button class="chip" onclick="geh('jahre')">${ic('trophy',15)} Jugendwörter nach Jahren</button></div>
+  <div id="wl"></div>`;
+  const inp=$('#wq'); inp.addEventListener('input',()=>{WB.q=inp.value;liste();});
+  liste();
+}
+function liste(){
+  const q=low(WB.q.trim());
+  let L=D.eintraege.filter(e=>{
+    if(WB.filter==='ch') return e.r==='CH' || (e.jw||[]).some(x=>x.startsWith('CH'));
+    if(WB.filter==='fav') return E.favs.includes(e.j);
+    return WB.filter==='alle' || e.t===WB.filter;
+  });
+  let html='';
+  if(WB.richtung==='js'){
+    if(q) L=L.filter(e=>[e.j,...(e.a||[]),e.s,e.ch,e.b].some(x=>low(x||'').includes(q)));
+    L.sort((a,b)=> (q && low(b.j).startsWith(q)) - (q && low(a.j).startsWith(q)) || a.j.localeCompare(b.j,'de'));
+    html = L.map(e=>zeile(e)).join('');
+  } else {
+    // Standard → Jugend: nach Standard-Stichwort gruppiert
+    const paare=[];
+    L.forEach(e=>(e.k||[]).forEach(k=>{ if(!q || low(k).includes(q)) paare.push([k,e]); }));
+    paare.sort((a,b)=>(q&&low(b[0])===q)-(q&&low(a[0])===q)||(q&&low(b[0]).startsWith(q))-(q&&low(a[0]).startsWith(q))||a[0].localeCompare(b[0],'de')||jahrVon(b[1])-jahrVon(a[1]));
+    html = paare.slice(0,300).map(([k,e])=>zeile(e,k)).join('');
+  }
+  $('#wl').innerHTML = html ? `<div class="card list grid3">${html}</div>` : leer('Nichts gefunden. Neue Wörter aufnehmen kommt in Version 4.');
+}
+
+/* ========== Seite: ein Eintrag ========== */
+function seiteWort(id){
+  const e=D.eintraege[id]; if(!e){geh('woerterbuch');return;}
+  const fav=E.favs.includes(e.j), ch=E.ausgabe==='ch';
+  const typ = e.t==='s'?'Spruch':e.t==='e'?'Emoji':'Wort';
+  const kv=(i,t,v)=>v?`<div class="kv"><div class="k">${ic(i,20)}</div><div><div class="t">${t}</div><div class="v">${v}</div></div></div>`:'';
+  $('#app').innerHTML = kopf(e.t==='e'?`<span style="font-size:44px">${esc(e.j)}</span>`:esc(e.j), `${typ}${e.r==='CH'?' · Schweiz':''}`, true) + `
+  <div class="two"><div class="card res"><div class="lab">Bedeutung</div><div class="txt">${esc(e.b)}</div>
+   <div class="acts"><button class="ib" onclick="vorlesen(${esc(JSON.stringify(e.t==='e'?e.s:e.j+'. '+e.b))})" aria-label="Vorlesen">${ic('speak',20)}</button>
+   <button class="ib" onclick="favTog(${id})" aria-label="Favorit" style="${fav?'background:var(--lime);color:var(--ink)':''}">${ic('star',20)}</button>
+   <button class="ib" onclick="kopieren(${esc(JSON.stringify(e.j+' = '+e.s))})" aria-label="Kopieren">${ic('copy',20)}</button></div></div>
+  <div class="card list">
+   ${kv('book','Beispiel',e.x?esc(e.x):'')}
+   ${kv('swap','Auf Hochdeutsch',esc(e.s))}
+   ${kv('swap','Auf Schweizerdeutsch',esc(e.ch))}
+   ${e.erw?kv('users','Erwachsene denken oft',esc(e.erw)):''}
+   ${kv('globe','Herkunft',e.h?esc(e.h):'')}
+   ${kv('cal','Seit wann',e.seit?(e.seit==='alt'?'schon lange bekannt':'verbreitet ab '+esc(e.seit)):'')}
+   ${(e.jw||[]).length?kv('trophy','Jugendwort',e.jw.map(x=>`<span class="tag ${x.startsWith('CH')?'t-ch':'t-de'}" style="margin:0 6px 4px 0">${esc(x)}</span>`).join('')):''}
+   ${(e.k||[]).length?kv('search','Passt für',e.k.map(esc).join(', ')):''}
+  </div></div>
+  <p class="hint">«Seit wann» ist ein ungefährer Wert.</p>`;
+}
+function favTog(id){const j=D.eintraege[id].j;const i=E.favs.indexOf(j);i>=0?E.favs.splice(i,1):E.favs.push(j);speichern();seiteWort(id);toast(i>=0?'Aus Favoriten entfernt':'Zu Favoriten hinzugefügt');}
+
+/* ========== Seite: Jugendwörter nach Jahren ========== */
+let JF='alle';
+function seiteJahre(){
+  const L=D.jahre.filter(j=>JF==='alle'||j.land===JF);
+  const jahre=[...new Set(L.map(j=>j.jahr))];
+  const finde=w=>D.eintraege.find(e=>low(e.j)===low(w));
+  $('#app').innerHTML = kopf('Jugendwörter','Gewinner nach Jahren',true) + `
+  <div class="seg" style="margin-bottom:6px">${[['alle','Alle'],['DE','Deutschland'],['CH','Schweiz']].map(([k,t])=>`<button class="${JF===k?'on':''}" onclick="JF='${k}';seiteJahre()">${t}</button>`).join('')}</div>` +
+  jahre.map(y=>`<div class="yr"><div class="y">${y}</div><div class="l"><i></i></div><div class="c"><div class="card list">${
+    L.filter(j=>j.jahr===y).map(j=>{
+      const e=j.wort&&finde(j.wort);
+      return j.wort ? `<button class="li" ${e?`onclick="geh('wort/${e.id}')"`:''}><div style="flex:1"><span class="w">${esc(j.wort)}</span><span class="tag ${j.land==='CH'?'t-ch':'t-de'}">${j.land}</span>
+        <div class="d">${esc(e?e.b:'')}</div>${j.platz?`<div class="d2">Platz 2 und 3: ${j.platz.map(esc).join(', ')}</div>`:''}${j.hinweis?`<div class="d2">${esc(j.hinweis)}</div>`:''}</div>${e?`<span class="chev">${ic('chev',18)}</span>`:''}</button>`
+        : `<div class="li"><div class="d2">${esc(j.hinweis||'')}</div></div>`;
+    }).join('')}</div></div></div>`).join('') +
+  `<p class="hint">Deutschland: Wahl des Langenscheidt/PONS-Verlags seit 2008. Schweiz: ZHAW, erstmals 2026.</p>`;
+}
+
+/* ========== Seite: Mehr ========== */
+function seiteMehr(){
+  const ios=/iphone|ipad/i.test(navigator.userAgent);
+  $('#app').innerHTML = kopf('Mehr','Einstellungen und Infos') + `
+  <div class="card"><div class="lab">Sprache der Übersetzung</div>${ausgabeSeg()}
+   <p class="hint" style="margin:10px 0 0">Bei Schweizerdeutsch erscheinen Erklärungen in Mundart und Schweizer Jugendwörter (z. B. «würd mi») kommen zuerst.</p></div>
+  <div class="card list">
+   <button class="li" onclick="geh('jahre')"><div class="em">${ic('trophy',20)}</div><div style="flex:1"><span class="w">Jugendwörter nach Jahren</span><div class="d">Deutschland seit 2008, Schweiz seit 2026</div></div><span class="chev">${ic('chev',18)}</span></button>
+   <button class="li" onclick="WB.filter='fav';geh('woerterbuch')"><div class="em">${ic('star',20)}</div><div style="flex:1"><span class="w">Meine Favoriten</span><div class="d">${E.favs.length} gespeichert</div></div><span class="chev">${ic('chev',18)}</span></button>
+  </div>
+  <div class="card"><div class="lab">Auf den Home-Bildschirm</div>
+   <div class="kv"><div class="k">${ic('home',20)}</div><div class="v">${ios?'1. Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil).<br>2. <b>Zum Home-Bildschirm</b> wählen.<br>3. Oben rechts <b>Hinzufügen</b> tippen.':'Im Browser-Menü <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen.'}</div></div></div>
+  <div class="card"><div class="lab">Über die App</div>
+   <div class="kv"><div class="k">${ic('info',20)}</div><div class="v">Jugendsprech ${VERSION} · Wortliste ${D.eintraege.length} Einträge, Stand ${esc(D.stand)}.<br>Funktioniert auch ohne Internet. Einstellungen und Favoriten bleiben nur auf diesem Gerät.</div></div>
+   <div class="kv"><div class="k">${ic('spark',20)}</div><div class="v"><b>Bald:</b> KI für ganze Sätze und unbekannte Wörter (Version 3), neue Wörter selbst aufnehmen (Version 4).</div></div></div>`;
+}
+
+/* ---------- Start ---------- */
+fetch('wortliste.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;vorbereiten();render();})
+ .catch(()=>{$('#app').innerHTML=leer('Die Wortliste konnte nicht geladen werden. Bitte Internet prüfen und neu laden.');});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
